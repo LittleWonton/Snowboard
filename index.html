@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Website title -->
+  <title>Snowboard 🏂</title>
+
+  <!-- Link preview metadata (for texts / iMessage / social apps) -->
+  <meta property="og:title" content="Snowboard 🏂" />
+  <meta property="og:description" content="snowboard project" />
+  <meta property="og:image" content="https://littlewonton.github.io/Snowboard/preview.jpg" />
+  <meta property="og:url" content="https://littlewonton.github.io/Snowboard/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    *{
+      box-sizing:border-box;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at top, #ffe4e6, #fbcfe8),
+        linear-gradient(135deg, #fff1f2, #fde2e4);
+      color:#111827;
+      overflow:hidden;
+      padding:24px;
+    }
+
+    /* Floating hearts */
+    .heart{
+      position:absolute;
+      color:#fb7185;
+      font-size:14px;
+      opacity:.6;
+      animation: float linear infinite;
+      user-select:none;
+      pointer-events:none;
+    }
+    @keyframes float{
+      to{ transform: translateY(-110vh); }
+    }
+
+    .card{
+      background:white;
+      border-radius:26px;
+      padding:34px;
+      width:min(680px,95vw);
+      text-align:center;
+      box-shadow:0 30px 80px rgba(0,0,0,.2);
+      position:relative;
+      z-index:1;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:clamp(30px,4vw,48px);
+    }
+
+    .names{
+      margin:12px auto 18px;
+      padding:10px 18px;
+      border-radius:999px;
+      background:#fff1f2;
+      display:inline-block;
+      font-weight:600;
+    }
+
+    p{
+      font-size:18px;
+      opacity:.9;
+      margin-bottom:18px;
+    }
+
+    .gif{
+      width:100%;
+      max-width:280px;
+      border-radius:18px;
+      margin:10px auto 18px;
+      box-shadow:0 12px 40px rgba(0,0,0,.2);
+    }
+
+    .btns{
+      position:relative;
+      height:90px;
+      margin-top:22px;
+    }
+
+    button{
+      border:none;
+      border-radius:18px;
+      padding:14px 26px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      transition: transform .15s ease;
+    }
+
+    #yes{
+      background:linear-gradient(180deg,#fb7185,#f43f5e);
+      color:white;
+    }
+
+    #no{
+      background:#e5e7eb;
+      color:#374151;
+      position:absolute;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background:rgba(0,0,0,.6);
+      z-index:2;
+    }
+
+    .modal.show{ display:grid; }
+
+    .modal-box{
+      background:white;
+      padding:30px;
+      border-radius:26px;
+      text-align:center;
+      width:min(520px,92vw);
+    }
+
+    .modal-box h2{
+      margin-top:0;
+      font-size:38px;
+    }
+
+    .close{
+      margin-top:16px;
+      background:#111827;
+      color:white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <script>
+    for(let i=0;i<28;i++){
+      const h=document.createElement("div");
+      h.className="heart";
+      h.textContent="❤";
+      h.style.left=Math.random()*100+"vw";
+      h.style.bottom="-20px";
+      h.style.animationDuration=(6+Math.random()*8)+"s";
+      h.style.fontSize=(10+Math.random()*14)+"px";
+      document.body.appendChild(h);
+    }
+  </script>
+
+  <!-- Music container (added after YES click) -->
+  <div id="music"></div>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💕</h1>
+    <div class="names">Bryan + Cassidy</div>
+
+    <p>I couldn’t think of a better way to ask.</p>
+
+    <!-- Dachshund GIF (page content, NOT preview) -->
+    <img
+      class="gif"
+      src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+      alt="Cute dachshund gif"
+    />
+
+    <div class="btns" id="area">
+      <button id="yes">Yes 💗</button>
+      <button id="no">No 🙃</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h2>YAY 🥰</h2>
+      <p>Yay! I can’t wait to take you out 💕</p>
+      <button class="close" onclick="closeModal()">Okay 😌</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const area = document.getElementById("area");
+    const musicDiv = document.getElementById("music");
+
+    let scale = 1;
+    let musicStarted = false;
+
+    function moveNo(){
+      const a = area.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+      noBtn.style.left = Math.random()*(a.width-b.width)+"px";
+      noBtn.style.top  = Math.random()*(a.height-b.height)+"px";
+
+      scale += 0.12;
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    moveNo();
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", e => { e.preventDefault(); moveNo(); });
+
+    yesBtn.onclick = () => {
+      document.getElementById("modal").classList.add("show");
+
+      if(!musicStarted){
+        musicDiv.innerHTML = `
+          <iframe
+            width="0"
+            height="0"
+            src="https://www.youtube.com/embed/QMP-o8WXSPM?autoplay=1&loop=1&playlist=QMP-o8WXSPM"
+            frameborder="0"
+            allow="autoplay"
+          ></iframe>
+        `;
+        musicStarted = true;
+      }
+    };
+
+    function closeModal(){
+      document.getElementById("modal").classList.remove("show");
+    }
+  </script>
+
+</body>
+</html>
